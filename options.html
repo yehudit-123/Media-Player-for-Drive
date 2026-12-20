@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>נגן תיקיות לדרייב - הגדרות</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #f6f8fc; color: #1f1f1f;
+    font-family: "Segoe UI", Arial, sans-serif; font-size: 15px; line-height: 1.6;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  header img { width: 48px; height: 48px; }
+  h1 { font-size: 24px; margin: 0; }
+  header p { margin: 0; color: #5f6368; }
+  .card { background: #fff; border-radius: 16px; padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  h2 { font-size: 17px; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
+  .n { width: 26px; height: 26px; border-radius: 50%; background: #e8f0fe; color: #0b57d0; display: inline-grid; place-items: center; font-size: 14px; flex: none; }
+  p { margin: 6px 0; }
+  .muted { color: #5f6368; font-size: 14px; }
+  .row { display: flex; gap: 8px; align-items: stretch; margin-top: 10px; flex-wrap: wrap; }
+  code, input[type=text] {
+    direction: ltr; text-align: left; font-family: Consolas, "Courier New", monospace; font-size: 14px;
+  }
+  .url { flex: 1; min-width: 260px; background: #f1f3f4; border-radius: 10px; padding: 10px 12px; word-break: break-all; user-select: all; }
+  input[type=text] { flex: 1; min-width: 260px; border: 1px solid #c4c7c5; border-radius: 10px; padding: 10px 12px; }
+  input[type=text]:focus { outline: 2px solid #0b57d0; border-color: transparent; }
+  button {
+    font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 10px 18px; cursor: pointer;
+    background: #0b57d0; color: #fff;
+  }
+  button:hover { background: #0842a0; }
+  button.secondary { background: #e8f0fe; color: #0b57d0; }
+  button.secondary:hover { background: #d3e3fd; }
+  button:disabled { opacity: .5; cursor: default; }
+  .status { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #c4c7c5; flex: none; }
+  .dot.ok { background: #188038; }
+  .dot.warn { background: #f9ab00; }
+  .msg { margin-top: 10px; font-size: 14px; min-height: 1.4em; }
+  .msg.error { color: #b3261e; }
+  .msg.ok { color: #188038; }
+  details { margin-top: 4px; }
+  summary { cursor: pointer; font-weight: 600; color: #0b57d0; }
+  ol { padding-inline-start: 22px; margin: 10px 0 0; }
+  ol li { margin-bottom: 10px; }
+  .en { white-space: nowrap; direction: ltr; unicode-bidi: isolate; font-family: Consolas, "Courier New", monospace; font-size: 13.5px; background: #f1f3f4; border-radius: 6px; padding: 1px 6px; }
+  a { color: #0b57d0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon128.png" alt="">
+    <div>
+      <h1>נגן תיקיות לדרייב</h1>
+      <p>חיבור חד-פעמי לחשבון הגוגל שלך, כדי שהתוסף יוכל לנגן את הקבצים מהדרייב.</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="status"><span class="dot" id="dot"></span><span id="statusText">בודק…</span></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">1</span>הכתובת להעתקה להגדרות של גוגל</h2>
+    <p class="muted">את הכתובת הזו מדביקים בשדה <span class="en">Authorized redirect URIs</span> כשיוצרים את ה-Client ID (שלב 5 במדריך למטה).</p>
+    <div class="row">
+      <code class="url" id="redirect">…</code>
+      <button class="secondary" id="copy" type="button">העתק</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span>מזהה הלקוח (Client ID)</h2>
+    <p class="muted">מדביקים כאן את ה-Client ID שקיבלת מגוגל. הוא מסתיים ב-<span class="en">.apps.googleusercontent.com</span></p>
+    <div class="row">
+      <input type="text" id="clientId" placeholder="123456789-abc.apps.googleusercontent.com" spellcheck="false" autocomplete="off">
+      <button id="save" type="button">שמור</button>
+    </div>
+    <div class="msg" id="saveMsg"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span>התחברות</h2>
+    <p class="muted">בוחרים את החשבון שבו נמצאים קובצי השמע. אם גוגל מציגה הודעה שהאפליקציה לא אומתה, זה תקין: זו האפליקציה שלך עצמך. לוחצים <span class="en">Continue</span>, ובמסך ההרשאות מסמנים את ההרשאה לצפייה בקובצי הדרייב.</p>
+    <div class="row">
+      <button id="connect" type="button">התחבר לגוגל</button>
+      <button class="secondary" id="disconnect" type="button">התנתק</button>
+    </div>
+    <div class="msg" id="connectMsg"></div>
+  </section>
+
+  <section class="card">
+    <details id="guide">
+      <summary>מדריך: איך מקבלים Client ID מגוגל (פעם אחת, בערך רבע שעה)</summary>
+      <ol>
+        <li>נכנסים ל-<a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> עם חשבון הגוגל שלך. אם זו הפעם הראשונה, מאשרים את התנאים. למעלה בוחרים <span class="en">Select a project</span> ← <span class="en">New project</span>, נותנים שם (למשל <span class="en">Folder Player</span>) ולוחצים <span class="en">Create</span>. מוודאים שהפרויקט החדש נבחר למעלה.</li>
+        <li>מפעילים את השירות של דרייב: נכנסים ל-<a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Google Drive API</a> ולוחצים <span class="en">Enable</span>.</li>
+        <li>נכנסים ל-<a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a> ולוחצים <span class="en">Get started</span>. ממלאים: <span class="en">App name</span> (למשל <span class="en">Folder Player</span>), ו-<span class="en">User support email</span> (המייל שלך). בשלב <span class="en">Audience</span> בוחרים <span class="en">External</span>. בשלב <span class="en">Contact information</span> כותבים שוב את המייל שלך. מאשרים את התנאים ולוחצים <span class="en">Create</span>.</li>
+        <li>בתפריט הצד בוחרים <span class="en">Audience</span>. תחת <span class="en">Test users</span> לוחצים <span class="en">Add users</span>, מוסיפים את כתובת המייל של החשבון שבו נמצאים קובצי השמע, ושומרים.</li>
+        <li>בתפריט הצד בוחרים <span class="en">Clients</span> ← <span class="en">Create client</span>. ב-<span class="en">Application type</span> בוחרים <span class="en">Web application</span>. תחת <span class="en">Authorized redirect URIs</span> לוחצים <span class="en">Add URI</span> ומדביקים את הכתובת משלב 1 בעמוד הזה. לוחצים <span class="en">Create</span>.</li>
+        <li>מעתיקים את ה-<span class="en">Client ID</span> שמופיע, מדביקים אותו בשלב 2 כאן, לוחצים "שמור" ואז "התחבר לגוגל".</li>
+      </ol>
+      <p class="muted">אם מופיעה שגיאה <span class="en">redirect_uri_mismatch</span>, הכתובת משלב 1 לא הודבקה בדיוק כמו שהיא. לפעמים לוקח לגוגל כמה דקות לעדכן הגדרות חדשות.</p>
+    </details>
+  </section>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

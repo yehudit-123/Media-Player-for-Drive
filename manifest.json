@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "נגן תיקיות לדרייב",
+  "short_name": "נגן דרייב",
+  "version": "1.1.0",
+  "description": "מנגן את כל קובצי השמע שבתיקייה בגוגל דרייב ברצף, כרשימת השמעה, ישירות מתוך עמוד דרייב.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsrfMGZnjAJ9jCvNZmo1EOEURMOGDbb/GhGfLDDXAbNVEapJatxUBdhSLu5ZoQrQHM/B1qea4mH0clUvwoe9NpjKaS9BEiwj25/+vEEgPQMDROsgiMBYVXpJbr68CTqqDBigUQ3NB0Y7GJd6Irk1Mg3b5YFVYyM04Yk4F5mYH/F9+ONetJqPwpGPBE7y8y1zry6pLUVHUHY7sCR5yI8DG504SIU8AOT74qiB/KwMucqYnTg9TM32aIzlHHxk1RYqT3g176qmB0RjxL+OvUnHH8E+yeSLF0Awj1VlReE07i6GCVg6Sz0p/Tpbdx6py9qQd0v4+fvdDogKFjBJcM6v6xwIDAQAB",
+  "permissions": [
+    "identity",
+    "storage",
+    "declarativeNetRequest",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://drive.google.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://drive.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "נגן את התיקייה הנוכחית",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon128.png"
+      ],
+      "matches": [
+        "https://drive.google.com/*"
+      ]
+    }
+  ]
+}
